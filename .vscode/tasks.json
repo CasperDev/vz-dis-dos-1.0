@@ -1,0 +1,119 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "echoCommand": true,
+    "tasks": [
+        {
+            "label": "build",
+            "type": "shell",
+            "command": "sjasmplus.exe",
+            "args": [
+                "--inc=inc",
+                "--raw=out\\vzdos10.bin",
+                "--sld=out\\vzdos10.sld",
+                "--lst=out\\vzdos10.list",
+                "--lstlab",
+                "--sym=out\\vzdos10.labels",
+                "--fullpath",
+                "src\\vzdos10.asm"
+            ],
+            "windows": {
+                "command": "sjasmplus.exe",
+                "args": [
+                    "--inc=inc",
+                    "--raw=out\\vzdos10.bin",
+                    "--sld=out\\vzdos10.sld",
+                    "--lst=out\\vzdos10.list",
+                    "--lstlab",
+                    "--sym=out\\vzdos10.labels",
+                    "--fullpath",
+                    "src\\vzdos10.asm"
+                ]
+            },
+            "linux": {
+                "command": "sjasmplus",
+                "args": [
+                    "--inc=inc",
+                    "--raw=out/vzdos10.bin",
+                    "--sld=out/vzdos10.sld",
+                    "--lst=out/vzdos10.list",
+                    "--lstlab",
+                    "--sym=out/vzdos10.labels",
+                    "--fullpath",
+                    "src/vzdos10.asm"
+                ]
+            },
+            "osx": {
+                "command": "sjasmplus",
+                "args": [
+                    "--inc=inc",
+                    "--raw=out/vzdos10.bin",
+                    "--sld=out/vzdos10.sld",
+                    "--lst=out/vzdos10.list",
+                    "--lstlab",
+                    "--sym=out/vzdos10.labels",
+                    "--fullpath",
+                    "src/vzdos10.asm"
+                ]
+            },
+			"problemMatcher": 
+				[ "$problem-matcher-sjasmplus" ]
+			,
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Test",
+            "dependsOn": "build",
+            "type": "shell",
+            "command": "fc.exe",
+            "args": [
+                "/b",
+                "${workspaceFolder}\\bin\\vzdos10.rom",
+                "${workspaceFolder}\\out\\vzdos10.bin",
+            ],
+            "windows": {
+                "command": "fc.exe",
+                "args": [
+                    "/b",
+                    "${workspaceFolder}\\bin\\vzdos10.rom",
+                    "${workspaceFolder}\\out\\vzdos10.bin"
+                ]
+            },
+            "linux": {
+                "command": "cmp",
+                "args": [
+                    "-l",
+                    "${workspaceFolder}/bin/vzdos10.rom",
+                    "${workspaceFolder}/out/vzdos10.bin",
+                    "|",
+                    "awk",
+                    "'{printf \"%06x: %02x %02x\\n\", $1-1, strtonum(\"0\" $2), strtonum(\"0\" $3)}'"
+                ]
+            },
+            "osx": {
+                "command": "cmp",
+                "args": [
+                    "-x",
+                    "${workspaceFolder}/bin/vzdos10.rom",
+                    "${workspaceFolder}/out/vzdos10.bin"
+                ]
+            },
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            }
+        }
+    ],
+    "presentation": {
+        "echo": true,
+        "reveal": "silent",
+        "focus": true,
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": false
+    }
+}
